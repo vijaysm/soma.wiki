@@ -61,6 +61,7 @@
 - [Benchmarks](Benchmarks)
 - [Contributing](Contributing)
 - [Writing documentation](Writing-documentation)
+- [Making figures](Making-figures)
 - [Provenance](Provenance)
 
 **Reference**
