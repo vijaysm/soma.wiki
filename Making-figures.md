@@ -41,16 +41,18 @@ With tests on, ctest makes every data set (`doc_figures.<set>`) and checks that
 
 ## Adding a figure
 
-1. **The data.** Add a set to `docs/figures/figure_data.cpp`: a function writing VTK files
-   (meshes, with the fields the figure colours by, through `soma::write_file`) or JSON tables
-   into its directory, registered in `sets()` with its rank count. Check what the figure is about
-   in the set (`require(...)`), so a change in SOMA that changes the picture fails the set rather
-   than silently redrawing it. Add `<set>:<ranks>` to `SOMA_FIGURE_SETS` in
+1. **The data.** Add a set to the file of its area, `docs/figures/sets_<area>.cpp` (`concepts`,
+   `parallel` or `algorithms`; the helpers they share are in `figure_data.hpp`): a function
+   writing VTK files (meshes, with the fields the figure colours by, through `soma::write_file`)
+   or JSON tables into its directory, registered in that file's `add_<area>_sets` with its rank
+   count. A set's name is lowercase letters only. Check what the figure is about in the set
+   (`require(...)`), so a change in SOMA that changes the picture fails the set rather than
+   silently redrawing it. Add `<set>:<ranks>` to the area's `SOMA_FIGURE_SETS_<AREA>` list in
    `docs/figures/CMakeLists.txt`. Use the public API; only where it cannot give the data, add a
    small read-only accessor in `soma::detail` with its own unit test.
-2. **The drawing.** Add a function to `docs/figures/render.py` with
-   `@figure("<name>", ["<set>", ...], "png" | "svg")`. It reads `<data>/<set>/...` and writes
-   the path it is given. Render meshes with ParaView (`pv_view`, `pv_surface`, `pv_color_by`,
+2. **The drawing.** Add a function to the area's `docs/figures/figures_<area>.py` with
+   `@figure("<name>", ["<set>", ...], "png" | "svg")`; the helpers the modules share are in
+   `figlib.py`. It reads `<data>/<set>/...` and writes the path it is given. Render meshes with ParaView (`pv_view`, `pv_surface`, `pv_color_by`,
    `pv_save`) as PNG, and draw schematics with matplotlib (`style.svg_figure`, `style.save_svg`)
    as SVG.
 3. **The page.** Show it with a figure directive next to the text it explains:
@@ -76,8 +78,10 @@ With tests on, ctest makes every data set (`doc_figures.<set>`) and checks that
   wiki (the site also puts Mermaid diagrams on white);
 - categories such as ranks or ownership in the Okabe-Ito palette, which stays distinct for
   colour-blind readers; scalar fields in viridis, integer fields with one colour per value;
-- PNG renders at 1400 by 1000 pixels, shown at about half that size; SVG schematics with their
-  text as outlines and no dates or ids that change between runs.
+- PNG renders at 1400 by 1000 pixels, shown at about half that size; renders with smooth colour
+  gradients (the algorithm figures' `save_png`) are cut to 256 colours with Pillow, which
+  `pvpython` bundles, to stay within the size limit; SVG schematics with their text as outlines
+  and no dates or ids that change between runs.
 
 `docs.figures` fails when a figure's image is missing, a figure has no `:alt:` or no caption, an
 image in `docs/figures/img/` is shown by no page, an image is over 300 KB, or the images together

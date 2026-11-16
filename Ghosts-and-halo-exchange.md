@@ -31,6 +31,10 @@ side. Layer 0 is the elements a rank holds other than as ghosts; layer $i$ is ev
 elsewhere joined to layer $i - 1$. The rule does not depend on the partition: however thin the
 parts in between, a rank receives exactly the elements within `layers` steps of its own.
 
+![Rank 2's part of the four-rank mesh, its owned cells grey, the first ghost layer orange around them and the second ghost layer blue around that, over the faint whole mesh](https://raw.githubusercontent.com/vijaysm/soma/main/docs/figures/img/ghost-layers.svg)
+
+*Rank 2's part of the four-rank mesh of [distributed meshes](distributed-meshes.md) with the default `bridge_dim` 0. Layer 1 is the ghosts `add_ghosts` adds with `layers = 1`; layer 2, the further ghosts it adds with `layers = 2`. Each layer is the cells sharing a vertex with the one inside it, by the layer rule above, wherever they are owned.*
+
 ### Adding and removing ghosts
 
 `add_ghosts` and `remove_ghosts` are members of `Mesh` (`soma/core/mesh.hpp`), for host meshes
@@ -123,6 +127,25 @@ x.update(c, v);   // copies and ghosts now hold their owners' values
 
 A common pattern is to accumulate into every holder's rows, `reduce` with `Op::sum` so every
 holder has the total, then `update` to refresh the ghosts, which `reduce` leaves alone.
+
+The messages of a `HaloExchange`, between an owner and a rank holding some of its entities as
+ghosts and another holding some as shared copies:
+
+```mermaid
+sequenceDiagram
+  participant G as ghost holder
+  participant O as owner
+  participant C as shared-copy holder
+  Note over G,C: HaloExchange constructor, collective
+  G->>O: route: the gids of the owner's entities held here as ghosts
+  Note over G,C: shared entities: both sides list them by gid, with no message
+  Note over G,C: update(comm, values)
+  O->>O: pack the rows sent (Kokkos kernel), stage them in host memory
+  O->>C: rows of the shared entities, tag 32610
+  O->>G: rows of the ghosts, tag 32610
+  C->>C: unpack into the shared copies
+  G->>G: unpack into the ghosts
+```
 
 ### Behaviour
 
