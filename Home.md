@@ -16,6 +16,9 @@ then the [quick start](Quick-start).
 - [Installation](Installation)
 - [Quick start](Quick-start)
 - [Example programs](Example-programs)
+- [Python](Python)
+- [Fortran and C](Fortran-and-C)
+- [From iMOAB](From-iMOAB)
 
 
 ## Concepts
