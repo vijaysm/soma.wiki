@@ -93,8 +93,8 @@ it holds by `soma::Ownership` (`soma/core/segments.hpp`):
 
 An entity is **owned** when it is `interior` or `shared`. A one-rank mesh (anything
 `MeshBuilder::build` returns) has interior entities only. Shared entities are created by
-[`build_local_part`](../parallel/distributed-meshes.md) and ghosts by
-[`Mesh::add_ghosts`](../parallel/ghosts-and-halos.md).
+[`build_local_part`](Distributed-meshes) and ghosts by
+[`Mesh::add_ghosts`](Ghosts-and-halo-exchange).
 
 Each dimension is sorted by ownership first, then topology, then arity, so each ownership kind
 is one contiguous range of lids and ownership is a comparison with a range end. The
@@ -298,7 +298,7 @@ coordinates refer to vertices, so keeping either without `dims[0]` throws
 `std::invalid_argument`, as does asking for a graph between dimensions that are not both kept.
 With `AdjSource::copy` the source must hold each requested graph (`MissingAdjacency`
 otherwise); with `rebuild` the destination builds them from its own topology with
-[`build_adjacencies`](topology.md). Sets keep the members of the kept dimensions; asking a
+[`build_adjacencies`](Topology-and-adjacencies). Sets keep the members of the kept dimensions; asking a
 mirror for the members of a dropped one throws `MissingSetMembers`. Mirrors carry the epoch,
 the ordering, the ghost layer record and the [mesh values](Fields).
 

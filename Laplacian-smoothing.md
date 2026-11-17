@@ -100,7 +100,7 @@ around a vertex the rank holds is then also held, so all of a vertex's neighbour
 and the skin found on each rank is the global one. Owners move their vertices; after every
 sweep a halo update gives shared copies and ghosts their owners' new coordinates. On return,
 copies and ghosts therefore hold their owners' coordinates, which is what
-[`FemSpace`](fem.md) expects of a mesh whose coordinates have moved.
+[`FemSpace`](Finite-elements) expects of a mesh whose coordinates have moved.
 
 Because each vertex sums its neighbours in gid order and only owners compute, the coordinates
 after smoothing are the same, bit for bit, on any number of ranks and threads. This holds

@@ -84,4 +84,5 @@ then the [quick start](Quick-start).
 
 - [CMake options](CMake-options)
 - [Public headers](Public-headers)
+- [API reference](https://soma-library.readthedocs.io/en/latest/reference/api/index.html)
 - [Changelog](Changelog)

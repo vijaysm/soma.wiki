@@ -248,12 +248,12 @@ the fields along or marks them stale:
 | --- | --- |
 | `mesh.mirror<Dst>(opts)` | copies the fields named in `opts.fields` (none by default, `{"*"}` for all), committing their pending writes first; a field on a dropped dimension is skipped; a selected stale field throws `StaleField`. `mirror_view` in the same space shares field data |
 | `mesh.clone()` | deep copy of every field |
-| [`build_adjacencies`](topology.md) | deriving a dimension a live field uses, or one that held explicit entities, advances the epoch: every field becomes stale |
+| [`build_adjacencies`](Topology-and-adjacencies) | deriving a dimension a live field uses, or one that held explicit entities, advances the epoch: every field becomes stale |
 | `bump_epoch()` | every field becomes stale |
-| [`MeshEdit::apply`](editing.md) | fields over every entity of a dimension grow, added entities at the default; other fields keep their members; sides derived again keep their values through their gids; the epoch does not change |
-| [`compress()`](editing.md) and `permute_entities` | values follow their entities; the epoch advances and the fields move to it, so they stay current (handles must be fetched again) |
-| [`add_ghosts`](../parallel/ghosts-and-halos.md) | ghosts and shared copies hold their owners' values; fetch field handles again |
-| [`migrate`, `rebalance`](../parallel/distributed-meshes.md) | each entity's values are those its owner held; a field's domain is full where it was full on every rank |
+| [`MeshEdit::apply`](Editing-meshes) | fields over every entity of a dimension grow, added entities at the default; other fields keep their members; sides derived again keep their values through their gids; the epoch does not change |
+| [`compress()`](Editing-meshes) and `permute_entities` | values follow their entities; the epoch advances and the fields move to it, so they stay current (handles must be fetched again) |
+| [`add_ghosts`](Ghosts-and-halo-exchange) | ghosts and shared copies hold their owners' values; fetch field handles again |
+| [`migrate`, `rebalance`](Distributed-meshes) | each entity's values are those its owner held; a field's domain is full where it was full on every rank |
 
 After the epoch advances, stale fields can still be removed, but not fetched; define them again
 on the new topology. To avoid that, build the adjacencies you need before defining fields on

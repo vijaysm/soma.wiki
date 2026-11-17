@@ -80,7 +80,7 @@ A space has one unknown per vertex. A rank's matrix rows are its owned vertices
 `[0, rows())`; its columns are all the vertices it holds, `[0, cols())`: owned, then shared
 copies and ghosts (see [the mesh model](The-mesh-model)). A vector holds one entry
 per vertex here; after `update()` the copies and ghosts hold their owners' values. Matrices
-are [`CsrMatrix`](linear-algebra.md) in the same layout.
+are [`CsrMatrix`](Matrices-and-solvers) in the same layout.
 
 | Member | Behaviour |
 | --- | --- |
@@ -111,7 +111,7 @@ differ in `soma::reproducible()`.
 
 A space keeps views into the mesh: it is valid while the mesh is alive and its topology
 unchanged. Coordinates may move between assemblies, provided copies and ghosts hold their
-owners' coordinates ([`laplacian_smooth`](smoothing.md) leaves them so). `laplacian()` and
+owners' coordinates ([`laplacian_smooth`](Laplacian-smoothing) leaves them so). `laplacian()` and
 `load()` throw `std::invalid_argument` on every rank, after assembling, if a cell they
 assemble has become inverted or degenerate since the space was made.
 
