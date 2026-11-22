@@ -118,6 +118,7 @@ Files. See [input and output](Reading-and-writing-meshes).
 | Header | Provides |
 | --- | --- |
 | [`soma/algorithms/laplacian.hpp`](https://soma-library.readthedocs.io/en/latest/reference/api/algorithms/laplacian.html) | `laplacian_smooth`, `SmoothOptions`, `SmoothReport`: Laplacian smoothing of vertex coordinates. See [smoothing](Laplacian-smoothing) |
+| [`soma/algorithms/quality_smooth.hpp`](https://soma-library.readthedocs.io/en/latest/reference/api/algorithms/quality_smooth.html) | `quality_smooth`, `QualitySmoothOptions`, `QualitySmoothReport`: optimization-based smoothing of surface meshes. See [smoothing](Laplacian-smoothing) |
 | [`soma/algorithms/fem.hpp`](https://soma-library.readthedocs.io/en/latest/reference/api/algorithms/fem.html) | `soma::fem`: P1 and Q1 elements on single cells (`cell_of`, `stiffness`, `mass`, `load`, `Quadrature`). See [finite elements](Finite-elements) |
 | [`soma/algorithms/fem_space.hpp`](https://soma-library.readthedocs.io/en/latest/reference/api/algorithms/fem_space.html) | `FemSpace`: linear finite elements over a mesh's vertices (`laplacian`, `load`, `boundary`, `update`). See [finite elements](Finite-elements) |
 | [`soma/algorithms/fv.hpp`](https://soma-library.readthedocs.io/en/latest/reference/api/algorithms/fv.html) | `FvSpace`, `FvScheme`: cell-centred finite volumes, first-order upwind or bounded second order (`normal_flux`, `max_dt`, `step`). See [finite volumes](Finite-volumes) |
@@ -135,6 +136,15 @@ Files. See [input and output](Reading-and-writing-meshes).
 | `soma/algorithms/sphere_clip.hpp` | **internal**: great-circle polygons on the unit sphere, by gnomonic projection or great circles. See [remap](Conservative-remap) |
 | `soma/algorithms/vertex_graph.hpp` | **internal**: host-side graphs over a mesh's vertices (neighbours, cells around a vertex, skin) ordered by gid |
 | `soma/algorithms/to_space.hpp` | **internal**: a host vector copied into a view of a memory space |
+
+## `soma/sem`
+
+| Header | Provides |
+| --- | --- |
+| [`soma/sem/gll.hpp`](https://soma-library.readthedocs.io/en/latest/reference/api/sem/gll.html) | `gll_weights_1d`, `gll_derivative_1d`: the 1D GLL weights and derivative matrix. See [spectral elements](Spectral-elements) |
+| [`soma/sem/cubed_sphere.hpp`](https://soma-library.readthedocs.io/en/latest/reference/api/sem/cubed_sphere.html) | `CubedSphereSpec`, `cubed_sphere_mesh`: the equiangular cubed sphere, linear or quadratic, split across the ranks. See [spectral elements](Spectral-elements) |
+| [`soma/sem/sem_space.hpp`](https://soma-library.readthedocs.io/en/latest/reference/api/sem/sem_space.html) | `SemSpace`, `SemGeometry`: GLL points and geometry over quads in the plane or on a sphere; `dss`, `mass`, `integral`. See [spectral elements](Spectral-elements) |
+| [`soma/sem/operators.hpp`](https://soma-library.readthedocs.io/en/latest/reference/api/sem/operators.html) | `gradient`, `divergence`, `vorticity`, `project_tangent`, `laplacian`, `hyperviscosity`. See [spectral elements](Spectral-elements) |
 
 ## `soma/amr`
 

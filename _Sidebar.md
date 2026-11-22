@@ -43,6 +43,7 @@
 
 - [Laplacian smoothing](Laplacian-smoothing)
 - [Finite elements](Finite-elements)
+- [Spectral elements](Spectral-elements)
 - [Finite volumes](Finite-volumes)
 - [Matrices and solvers](Matrices-and-solvers)
 - [Spatial search](Spatial-search)
@@ -52,6 +53,10 @@
 **Adaptive mesh refinement**
 
 - [Block-structured AMR](Block-structured-AMR)
+
+**Applications**
+
+- [Shallow-water atmosphere](Shallow-water-atmosphere)
 
 **MOAB compatibility**
 

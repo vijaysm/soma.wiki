@@ -555,6 +555,13 @@ SOMA never links VTK; it writes and reads legacy VTK files itself.
 - It equals MOAB's smoother bit for bit on one rank and within 1e-14 on ghosted partitions of
   one to eight ranks. Ten sweeps of a 64^3 box of hexes, setup included, one thread a rank:
   128 ms against MOAB's 8222 at one rank, 29 against 468 at eight.
+- `SmoothOptions::method = SmoothMethod::centroids` moves each free vertex of a mesh of
+  dimension 2 to the mean of its cells' centroids instead (summed in cell-gid order, so again
+  bit for bit on any number of ranks); `SmoothOptions::sphere_radius` projects moved vertices
+  onto a sphere after each sweep (a closed surface has no skin: unprojected, averaging shrinks
+  it). On a refined cubed sphere centroids raise the mean least angle as neighbour averaging
+  does, stretch cells less (worst edge ratio 5.1 against 8.2) and keep cell sizes (4.5% against
+  87% when weighted by area).
 - `examples/laplacian_smooth.cpp` reads a `.h5m` or SOMA file on any number of ranks, adds a
   ghost layer, smooths and writes a SOMA file (a VTK file on one rank).
 - `soma/algorithms/fem.hpp` holds linear finite element kernels for triangles, quads, tets
@@ -696,6 +703,34 @@ SOMA never links VTK; it writes and reads legacy VTK files itself.
   VertexMatching::coordinates` (with `MarkedOptions::tol`) does the same inside
   `refine_marked`. The recorded births stay the default: they need no coordinates, so vertices
   may move between calls, and cost about what exact matching does.
+- `soma::refine_quads(comm, mesh, marks, QuadRefineOptions)` refines a quad mesh where marked
+  and keeps it all-quad and conforming, for spectral elements: Schneiders' vertex-based
+  templates split a marked cell into 9 and its neighbours into 7 or 3 by their marked corners
+  (edges split in three), with two opposite or three marked corners promoted to four until no
+  cell changes. On a sphere (`sphere_radius`) new vertices are projected onto it; a split cell
+  or child that would turn against its cell is refused. Levels live in `refine:level`; the
+  result is the same, gid for gid and bit for bit, on any number of ranks. E3SM and SQuadGen
+  regionally refined meshes are read after `mbconvert` to `.h5m`.
+- `examples/regional_refine.cpp` builds regionally refined meshes of the sphere (E3SM's RRM):
+  the cubed sphere or a quad mesh read from a file, refined with `refine_quads` inside lat/lon
+  boxes (default the contiguous United States; several boxes, across the antimeridian or round
+  every longitude too) to a grid spacing in km at a GLL order, measured as on the Earth whatever
+  the mesh's radius, then smoothed by both methods and written with per-cell
+  quality fields and a quality table. `--save` and `--mesh` reuse a refined mesh. It works on
+  the unit sphere, marks the cells that overlap a box (clipped in longitude and latitude; cells
+  round a pole span every longitude), grades the refinement into bands of at least
+  `--transition` cells per level (measured, and rerun wider where promotion thinned one) and
+  writes the mesh `quality_smooth` makes from the centroid result.
+- `soma::quality_smooth(comm, mesh, options)` (`soma/algorithms/quality_smooth.hpp`) moves each
+  free vertex of a surface mesh of triangles and quads to lower its cells' corner condition
+  numbers (Knupp), then to raise the least corner angle of the cells below a threshold (Freitag
+  and Plassmann, no corner left worse than the patch's worst), then polishes shapes above the
+  angle reached; the least angle never falls. Shape steps are Newton's, over-relaxed (1.7).
+  Vertices move in their tangent plane (on a
+  sphere, projected back) one colour at a time, colours from gid-hashed independent sets, so the
+  result is the same bit for bit on any number of ranks. On ne30 refined to 12 km over the
+  United States it raises the least angle from 30.1 to 43.3 degrees (centroid smoothing: 30.5 to
+  30.1), the mean least angle from 81.2 to 84.1 and lowers the worst edge ratio from 4.8 to 3.2.
 - `soma::mark_fraction(comm, indicator, fraction)` marks the cells of largest indicator that
   hold the fraction of its total (Doerfler marking), and `soma::mark_threshold` those above a
   value.
@@ -705,6 +740,40 @@ SOMA never links VTK; it writes and reads legacy VTK files itself.
   `--marked F [--conforming]`, the cells holding the fraction F of an indicator, rebalancing
   after each round, and prints the counts, the hanging vertices and the error of a linear
   vertex field.
+
+### Spectral elements
+
+- `soma::sem::SemSpace` (`soma/sem/sem_space.hpp`): continuous spectral elements of order 1 to 32
+  over quads in the plane or on a sphere, each element storing its own values at its GLL points.
+  The geometry is bilinear or, from Quad8 and Quad9 nodes, biquadratic; on a sphere each point is
+  projected radially and the tangent vectors are derivatives of the projected map.
+- `dss` (direct stiffness summation), the assembled `mass` and exact `integral`s give the same
+  bits on any number of ranks and threads: owners sum each shared vertex and edge in element-gid
+  order over a ghost layer through vertices.
+- `soma/sem/operators.hpp`: gradient, divergence, vorticity, tangent projection, the weak Laplacian
+  and hyperviscosity; `cross_normal`, and HOMME's vector Laplacian and hyperviscosity, which leave
+  rigid rotation undamped.
+- `dss` keeps its buffers between calls of the same component count.
+- `soma::sem::cubed_sphere_mesh` builds the equiangular cubed sphere (`ne` x `ne` quads per face,
+  Quad4 or Quad9), split across the ranks with gids that do not depend on their number.
+- `soma::sem::gll_weights_1d`, `gll_derivative_1d` (`soma/sem/gll.hpp`).
+- A mesh keeps its ghost record (`ghost_layers()`) when `build_distributed_adjacencies` reorders
+  its entities.
+
+### Shallow-water atmosphere
+
+- `apps/swe_atm` (`SOMA_ENABLE_APPS=ON`): the shallow-water equations in vector-invariant form on
+  the cubed sphere, with spectral elements of any order, SSP-RK3 and HOMME's hyperviscosity. The
+  same bits on any number of ranks and threads, and with any report interval.
+- Williamson's cases 2, 5 and 6 and Galewsky's jet (with and without its perturbation). Reports
+  give normalised height errors, mass and energy conservation, and simulated days per hour.
+- Reference solutions are read from NetCDF-4 files (through HDF5) in any grid orientation and
+  compared on their own grid. Output is VTK sub-quads, SOMA files, and `.npy` latitude-longitude
+  fields.
+- The default time step is the smaller of the CFL step and the hyperviscous limit, computed from
+  the discrete operator's spectral radius.
+- Benchmark scripts for cases 2, 5, 6 and Galewsky are in `apps/swe_atm/bench/`; T213 reference
+  solutions of cases 5 and 6, computed with NCAR's STSWM, are in `apps/swe_atm/reference/`.
 
 ### Python bindings
 
