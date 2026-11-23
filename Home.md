@@ -9,6 +9,9 @@ the sphere) and adaptive refinement.
 
 Start with the [overview](Overview) and [installation](Installation),
 then the [quick start](Quick-start).
+The [gallery](Gallery) shows what SOMA's examples and tools make, and
+[Visualizing SOMA files](Visualizing-SOMA-files) how to open SOMA files in ParaView, VisIt,
+pyvista and yt.
 
 ## Getting started
 
@@ -19,6 +22,7 @@ then the [quick start](Quick-start).
 - [Python](Python)
 - [Fortran and C](Fortran-and-C)
 - [From iMOAB](From-iMOAB)
+- [Gallery](Gallery)
 
 
 ## Concepts
@@ -51,6 +55,14 @@ then the [quick start](Quick-start).
 - [AMR checkpoints](AMR-checkpoints)
 
 
+## Visualization
+
+- [Visualizing SOMA files](Visualizing-SOMA-files)
+- [ParaView](ParaView)
+- [VisIt](VisIt)
+- [pyvista, yt and VTKHDF](pyvista-yt-and-VTKHDF)
+
+
 ## Algorithms
 
 - [Laplacian smoothing](Laplacian-smoothing)
@@ -71,6 +83,7 @@ then the [quick start](Quick-start).
 ## Applications
 
 - [Shallow-water atmosphere](Shallow-water-atmosphere)
+- [A 200 m mesh of the contiguous United States](A-200-m-mesh-of-the-contiguous-United-States)
 
 
 ## MOAB compatibility

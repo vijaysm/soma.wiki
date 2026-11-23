@@ -412,6 +412,14 @@ the cell's turn) and `area_ratio` (largest ratio to an edge neighbour's area), f
 
 *South-west of the box, where the 300 km, 100 km and 33 km elements meet, coloured by each cell's least angle: as refined, after 20 sweeps of `SmoothMethod::centroids`, and after `quality_smooth` from there. Centroid smoothing squares up the cells between the transitions but leaves the transition cells' corners of 30 to 40 degrees, which their templates set; the optimizer opens them. Over the whole mesh, the least angle goes from 30.5 degrees (refined) to 30.1 (centroids) and 43.3 (optimized), the mean least angle from 79.9 to 81.2 and 84.1, the worst edge ratio from 3.5 to 4.8 and 3.2, and the cells under 45 degrees from 540 to 369 and 418; the finest cells' mean size does not change (0.0%).*
 
+One optimization of the finished mesh costs more as levels are added: improvement spreads one cell
+a sweep, and the sweeps over the finest level, most of the cells, dominate. `--pass-optimize`
+instead optimizes each level as a pass makes it, before the next pass refines it, and
+`--final-rings` limits the last optimization to the cells near level changes.
+[A 200 m mesh of the contiguous United States](A-200-m-mesh-of-the-contiguous-United-States) uses both on a
+50-million-cell mesh: 5.5 times faster than one optimization at the end, with a higher mean least
+angle.
+
 ### Regionally refined meshes from elsewhere
 
 E3SM's regionally refined meshes (RRM) and SQuadGen's are Exodus files (`.g`). Convert one

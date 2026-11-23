@@ -11,6 +11,7 @@
 - [Python](Python)
 - [Fortran and C](Fortran-and-C)
 - [From iMOAB](From-iMOAB)
+- [Gallery](Gallery)
 
 **Concepts**
 
@@ -39,6 +40,13 @@
 - [Legacy VTK files](Legacy-VTK-files)
 - [AMR checkpoints](AMR-checkpoints)
 
+**Visualization**
+
+- [Visualizing SOMA files](Visualizing-SOMA-files)
+- [ParaView](ParaView)
+- [VisIt](VisIt)
+- [pyvista, yt and VTKHDF](pyvista-yt-and-VTKHDF)
+
 **Algorithms**
 
 - [Laplacian smoothing](Laplacian-smoothing)
@@ -57,6 +65,7 @@
 **Applications**
 
 - [Shallow-water atmosphere](Shallow-water-atmosphere)
+- [A 200 m mesh of the contiguous United States](A-200-m-mesh-of-the-contiguous-United-States)
 
 **MOAB compatibility**
 
