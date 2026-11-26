@@ -65,6 +65,7 @@
 **Applications**
 
 - [Shallow-water atmosphere](Shallow-water-atmosphere)
+- [Barotropic ocean](Barotropic-ocean)
 - [A 200 m mesh of the contiguous United States](A-200-m-mesh-of-the-contiguous-United-States)
 
 **MOAB compatibility**

@@ -12,6 +12,7 @@ is in namespace `soma::sem`.
 | [`soma/sem/cubed_sphere.hpp`](https://soma-library.readthedocs.io/en/latest/reference/api/sem/cubed_sphere.html) | the equiangular cubed sphere, split across the ranks |
 | [`soma/sem/sem_space.hpp`](https://soma-library.readthedocs.io/en/latest/reference/api/sem/sem_space.html) | `SemSpace`: points, geometry, `dss`, `mass`, `integral` |
 | [`soma/sem/operators.hpp`](https://soma-library.readthedocs.io/en/latest/reference/api/sem/operators.html) | gradient, divergence, vorticity, tangent projection, Laplacian, hyperviscosity |
+| [`soma/sem/boundary.hpp`](https://soma-library.readthedocs.io/en/latest/reference/api/sem/boundary.html) | `SemBoundary`: coast and no-slip points, outward normals; `remove_normal` |
 
 ```cpp
 soma::sem::CubedSphereSpec spec;
