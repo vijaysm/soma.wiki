@@ -58,6 +58,10 @@
 - [Conservative remap](Conservative-remap)
 - [Mesh refinement](Mesh-refinement)
 
+**Geometry**
+
+- [CAD models](CAD-models)
+
 **Adaptive mesh refinement**
 
 - [Block-structured AMR](Block-structured-AMR)
